@@ -1,0 +1,76 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "哈气机 Hajimi 主模块"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "自定义播放猫咪哈气与老吴连击音效"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "哈气机"
+    },
+    {
+      "name": "app_header_title",
+      "value": "哈气机"
+    },
+    {
+      "name": "btn_emergency_stop",
+      "value": "急停"
+    },
+    {
+      "name": "tab_soundboard",
+      "value": "舞台"
+    },
+    {
+      "name": "tab_sequencer",
+      "value": "连招"
+    },
+    {
+      "name": "tab_segments",
+      "value": "音库"
+    },
+    {
+      "name": "tab_segments_header",
+      "value": "音库与分段"
+    },
+    {
+      "name": "tab_settings",
+      "value": "设置"
+    },
+    {
+      "name": "tuning_panel_title",
+      "value": "声学调音台"
+    },
+    {
+      "name": "segments_title",
+      "value": "分段波形编辑器"
+    },
+    {
+      "name": "btn_import_audio",
+      "value": "导入本地音频"
+    },
+    {
+      "name": "btn_record_audio",
+      "value": "现场录音"
+    },
+    {
+      "name": "reason_microphone",
+      "value": "用于现场录制自家猫咪或自定义哈气原声"
+    },
+    {
+      "name": "toast_stopped",
+      "value": "已停止全部播放"
+    },
+    {
+      "name": "toast_import_reserved",
+      "value": "已预留 CoreFileKit 本地导入接口，后续可直接导入外部音频"
+    },
+    {
+      "name": "toast_record_reserved",
+      "value": "已预留 AudioCapturer 录音接口，后续可直接采集自家猫咪声源"
+    }
+  ]
+}

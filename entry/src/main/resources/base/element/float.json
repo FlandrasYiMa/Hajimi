@@ -1,0 +1,56 @@
+{
+  "float": [
+    {
+      "name": "page_padding_h",
+      "value": "16vp"
+    },
+    {
+      "name": "section_gap",
+      "value": "14vp"
+    },
+    {
+      "name": "card_padding",
+      "value": "14vp"
+    },
+    {
+      "name": "radius_xs",
+      "value": "4vp"
+    },
+    {
+      "name": "radius_sm",
+      "value": "8vp"
+    },
+    {
+      "name": "radius_md",
+      "value": "16vp"
+    },
+    {
+      "name": "radius_lg",
+      "value": "20vp"
+    },
+    {
+      "name": "radius_xl",
+      "value": "32vp"
+    },
+    {
+      "name": "font_title_lg",
+      "value": "20fp"
+    },
+    {
+      "name": "font_title_md",
+      "value": "16fp"
+    },
+    {
+      "name": "font_body",
+      "value": "14fp"
+    },
+    {
+      "name": "font_caption",
+      "value": "12fp"
+    },
+    {
+      "name": "font_micro",
+      "value": "12fp"
+    }
+  ]
+}

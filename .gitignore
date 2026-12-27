@@ -1,0 +1,40 @@
+# HarmonyOS / DevEco Studio build & cache directories
+.hvigor/
+oh_modules/
+**/oh_modules/
+build/
+**/build/
+.cxx/
+**/.cxx/
+.preview/
+**/.preview/
+.test/
+local.properties
+
+# IDE & Editor files
+.idea/
+.vscode/
+*.iml
+
+# HarmonyOS packages & signing secrets (never commit!)
+*.hap
+*.hsp
+*.har
+*.app
+*.p12
+*.cer
+*.p7b
+*.csr
+*.jks
+*.keystore
+build-profile.local.json5
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & temporary files
+*.log
+npm-debug.log*
+hvigor-debug.log*
