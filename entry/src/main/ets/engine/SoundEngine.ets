@@ -561,27 +561,38 @@ export class NativeSoundPoolEngine implements ISoundPlaybackEngine {
 
     // 非 WAV 外部导入压缩音频（MP3/M4A/AAC/OGG）：直接交给系统 SoundPool 原生解码加载
     if (asset.isDirectEncoded && asset.customFilePath.length > 0) {
-      let directFile: fileIo.File | undefined = undefined;
+      const pool: media.SoundPool = this.soundPool;
       try {
-        const stat = fileIo.statSync(asset.customFilePath);
-        directFile = fileIo.openSync(asset.customFilePath, fileIo.OpenMode.READ_ONLY);
-        const newSoundId = await this.soundPool.load(directFile.fd, 0, stat.size);
-        await this.waitForLoadComplete(newSoundId, 2500);
-        fileIo.closeSync(directFile.fd);
-        directFile = undefined;
+        const directFile: fileIo.File = await fileIo.open(asset.customFilePath, fileIo.OpenMode.READ_ONLY);
+        let newSoundId: number;
+        try {
+          const stat: fileIo.Stat = await fileIo.stat(directFile.fd);
+          if (this.soundPool !== pool || !this.assetMap.has(asset.id)) {
+            return false;
+          }
+          newSoundId = await pool.load(directFile.fd, 0, stat.size);
+          await this.waitForLoadComplete(newSoundId, 2500);
+        } finally {
+          await fileIo.close(directFile.fd);
+        }
+
+        if (this.soundPool !== pool) {
+          return false;
+        }
+        if (!this.assetMap.has(asset.id)) {
+          pool.unload(newSoundId).catch(() => {});
+          return false;
+        }
 
         const oldSoundId = this.soundIdMap.get(asset.id);
         this.soundIdMap.set(asset.id, newSoundId);
         this.bakedDurMsMap.set(asset.id, asset.effectiveDurationMs);
         if (oldSoundId !== undefined && oldSoundId !== newSoundId) {
-          this.soundPool.unload(oldSoundId).catch(() => {});
+          pool.unload(oldSoundId).catch(() => {});
         }
         return true;
       } catch (err) {
         hilog.error(DOMAIN, TAG, 'Direct load %{public}s failed: %{public}s', asset.id, JSON.stringify(err));
-        if (directFile !== undefined) {
-          try { fileIo.closeSync(directFile.fd); } catch (_e) {}
-        }
         return false;
       }
     }
